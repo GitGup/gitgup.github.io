@@ -51,7 +51,9 @@ h1{margin:0 0 14px;font-size:clamp(2rem,4vw,2.6rem);letter-spacing:-.02em}
 .research-media video{max-width:320px;aspect-ratio:1200/1240;margin-inline:auto;background:#fff}
 .research-media figcaption{margin-top:10px;font-size:.82rem;line-height:1.5;color:var(--muted)}
 .figure-note{display:block;margin-top:.4em;font-style:italic}
-.research-media button{margin-left:8px;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.media-toggle{display:block;margin:10px auto 0;padding:4px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font:inherit;font-size:.82rem;color:var(--muted);cursor:pointer}
+.media-toggle:hover{color:var(--text);border-color:var(--muted)}
+.media-toggle:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 
 /* Papers and talks */
 .pub-list{display:grid}
