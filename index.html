@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gurpreet (Gup) Singh</title>
   <meta name="description" content="Gurpreet (Gup) Singh — physics researcher working on machine learning, Bayesian inference, and scientific computing.">
-  <link rel="stylesheet" href="styles.css?v=redesign2">
+  <link rel="stylesheet" href="styles.css?v=polish1">
 </head>
 <body>
   <header class="site-header">
@@ -44,23 +44,6 @@
       <div class="research-list">
         <article class="research-item research-card">
           <div class="research-copy">
-            <h3>Scalable Bayesian Inference for Experiments</h3>
-            <p class="research-question"><em>Why is the universe made of matter instead of antimatter?</em></p>
-            <p>CUORE and CUPID search for neutrinoless double beta decay, a process that would show nature doesn't conserve lepton number, a key ingredient in leading explanations for why matter won out over antimatter. Finding that signal means sampling a posterior with over a hundred parameters across dozens of datasets, and standard samplers slow down sharply as data grows. My exact block gradient method exploits the likelihood's structure so the cost grows linearly rather than quadratically with the number of datasets.</p>
-          </div>
-          <figure class="research-media research-media-figure">
-            <picture>
-              <source srcset="assets/cupid-scaling.webp" type="image/webp">
-              <img class="research-plot" src="assets/cupid-scaling.png" alt="Log-scale plot of signal effective sample size per wall-clock second against number of datasets (1 to 28) for four samplers. HMC is highest up to 16 datasets, the MCLMC block variant is the flattest and highest at 28, and Metropolis–Hastings is lowest throughout." width="1000" height="714" loading="lazy">
-            </picture>
-            <figcaption>The block gradient MCLMC sampler showed the best scaling of all samplers tested. Signal effective sample size per second of wall time vs. number of datasets, for MH and HMC (BAT.jl) and MCLMC (original and my block gradient variant) on CUORE data. Joint work with Tong Zhu.
-              <span class="figure-note">Earlier benchmark shown; updated comparison of the optimized implementation forthcoming.</span>
-            </figcaption>
-          </figure>
-        </article>
-
-        <article class="research-item research-card">
-          <div class="research-copy">
             <h3>Machine learning for physics</h3>
             <p class="research-question"><em>How do you search for new physics when you don't know what it looks like?</em></p>
             <p>Weakly supervised anomaly detection can search for new physics without specifying exactly what it looks like, but it loses sensitivity when the signal is rare or the data has many irrelevant features. PAWS builds knowledge of a broad class of signal models into the search, matching the sensitivity of a fully supervised search without fixing the signal's parameters in advance. Benchmarked on over 100 million simulated events on NERSC GPUs, the work was published in <em>Physical Review Letters</em>, and I presented it in an invited talk at ML4Jets 2025. Our follow up paper, Generator Based Inference (under review), extends the approach to estimating physical parameters and their uncertainties.</p>
@@ -74,8 +57,24 @@
             <video id="paws-fig" autoplay muted loop playsinline preload="metadata" poster="assets/paws-loss-landscape-poster.jpg" width="1200" height="1240" aria-label="Loss-landscape visualization from my work on PAWS: a 3D loss surface over weights W1 and W2.">
               <source src="assets/paws-loss-landscape.mp4" type="video/mp4">
             </video>
-            <figcaption>10× gain in cross section sensitivity over previous weakly supervised methods. PAWS loss landscape over the two signal mass parameters as the injected signal fraction varies. The deep minimum marks the true signal masses; as the signal gets rarer, it fades into background fluctuations.
-              <button type="button" id="paws-toggle" aria-pressed="false">Pause animation</button>
+            <button type="button" class="media-toggle" id="paws-toggle" aria-controls="paws-fig">Pause animation</button>
+            <figcaption>10× gain in cross section sensitivity over previous weakly supervised methods. PAWS loss landscape over the two signal mass parameters as the injected signal fraction varies. The deep minimum marks the true signal masses; as the signal gets rarer, it fades into background fluctuations.</figcaption>
+          </figure>
+        </article>
+
+        <article class="research-item research-card">
+          <div class="research-copy">
+            <h3>Scalable Bayesian Inference for Experiments</h3>
+            <p class="research-question"><em>Why is the universe made of matter instead of antimatter?</em></p>
+            <p>CUORE and CUPID search for neutrinoless double beta decay, a process that would show nature doesn't conserve lepton number, a key ingredient in leading explanations for why matter won out over antimatter. Finding that signal means sampling a posterior with over a hundred parameters across dozens of datasets, and standard samplers slow down sharply as data grows. My exact block gradient method exploits the likelihood's structure so the cost grows linearly rather than quadratically with the number of datasets. The full fit ran in 9 minutes with my block gradient MCLMC sampler vs. 87 minutes with BAT.jl HMC.</p>
+          </div>
+          <figure class="research-media research-media-figure">
+            <picture>
+              <source srcset="assets/cupid-scaling.webp" type="image/webp">
+              <img class="research-plot" src="assets/cupid-scaling.png" alt="Log-scale plot of signal effective sample size per wall-clock second against number of datasets (1 to 28) for four samplers. HMC is highest up to 16 datasets, the MCLMC block variant is the flattest and highest at 28, and Metropolis–Hastings is lowest throughout." width="1000" height="714" loading="lazy">
+            </picture>
+            <figcaption>Preliminary benchmark. The block gradient MCLMC sampler showed the best scaling of all samplers tested. Signal effective sample size per second of wall time vs. number of datasets, for MH and HMC (BAT.jl) and MCLMC (original and my block gradient variant) on CUORE data. Joint work with Tong Zhu.
+              <span class="figure-note">Updated comparison of the optimized implementation forthcoming.</span>
             </figcaption>
           </figure>
         </article>
@@ -173,7 +172,6 @@
       function sync() {
         var paused = video.paused;
         btn.textContent = paused ? 'Play animation' : 'Pause animation';
-        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
       }
       var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var userPaused = reduced;
